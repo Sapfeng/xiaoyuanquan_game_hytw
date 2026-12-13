@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>荒野突围</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="game-wrap">
+    <canvas id="game" width="960" height="640"></canvas>
+
+    <!-- Boss 血条 -->
+    <div id="boss-bar" class="boss-bar hidden">
+      <div class="boss-name">荒野巨兽</div>
+      <div class="boss-track"><div id="boss-fill" class="boss-fill"></div></div>
+    </div>
+
+    <!-- 顶部 HUD -->
+    <div id="hud" class="hidden">
+      <div class="hud-left">
+        <div class="hp-bar">
+          <div class="hp-label">HP</div>
+          <div class="hp-track"><div id="hp-fill" class="hp-fill"></div></div>
+          <div id="hp-text" class="hp-text">100/100</div>
+        </div>
+        <div class="meta-line">
+          <span class="coin"><i class="coin-dot"></i><span id="coin-val">0</span></span>
+          <span id="weapon-name" class="weapon-tag">手枪</span>
+          <span id="mute-tag" class="mute-tag hidden">静音</span>
+        </div>
+        <div id="buffs" class="buffs"></div>
+      </div>
+      <div class="hud-right">
+        <div class="stat"><span class="stat-k">波次</span><span id="wave-val" class="stat-v">1</span></div>
+        <div class="stat"><span class="stat-k">得分</span><span id="score-val" class="stat-v">0</span></div>
+        <div class="stat"><span class="stat-k">击杀</span><span id="kills-val" class="stat-v">0</span></div>
+      </div>
+    </div>
+
+    <!-- 波次提示 -->
+    <div id="wave-banner" class="wave-banner hidden"></div>
+
+    <!-- 开始界面 -->
+    <div id="start-screen" class="overlay">
+      <div class="panel">
+        <h1>荒野突围</h1>
+        <p class="subtitle">WILDERNESS BREAKOUT</p>
+        <p class="desc">你被困在危机四伏的荒野之中。<br />击退一波又一波的怪物，每 5 波将遭遇巨兽。</p>
+        <div class="controls">
+          <div><kbd>W A S D</kbd> 移动</div>
+          <div><kbd>鼠标</kbd> 瞄准</div>
+          <div><kbd>左键</kbd> 射击</div>
+          <div><kbd>空格</kbd> 冲刺</div>
+          <div><kbd>M</kbd> 静音开关</div>
+          <div><kbd>触屏</kbd> 左摇杆 / 右瞄准</div>
+        </div>
+        <div id="best-line" class="best-line hidden"></div>
+        <button id="start-btn" class="btn">开始突围</button>
+      </div>
+    </div>
+
+    <!-- 商店界面 -->
+    <div id="shop-screen" class="overlay hidden">
+      <div class="panel wide">
+        <h2 class="shop-title">补给站</h2>
+        <p class="shop-sub">第 <span id="shop-wave">1</span> 波结束 · 剩余金币 <span id="shop-coins" class="gold">0</span></p>
+        <div id="shop-items" class="shop-grid"></div>
+        <button id="shop-continue" class="btn">继续突围</button>
+      </div>
+    </div>
+
+    <!-- 结算界面 -->
+    <div id="gameover-screen" class="overlay hidden">
+      <div class="panel">
+        <h1>突围失败</h1>
+        <p class="desc">你倒在了荒野之中……</p>
+        <div class="result">
+          <div><span class="stat-k">抵达波次</span><span id="final-wave" class="stat-v big">0</span></div>
+          <div><span class="stat-k">最终得分</span><span id="final-score" class="stat-v big">0</span></div>
+          <div><span class="stat-k">击杀数</span><span id="final-kills" class="stat-v big">0</span></div>
+        </div>
+        <div id="new-record" class="new-record hidden">新纪录！</div>
+        <div id="best-line2" class="best-line hidden"></div>
+        <button id="restart-btn" class="btn">再来一次</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/weapons.js"></script>
+  <script src="js/bullet.js"></script>
+  <script src="js/particle.js"></script>
+  <script src="js/pickup.js"></script>
+  <script src="js/obstacle.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/enemy.js"></script>
+  <script src="js/boss.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
